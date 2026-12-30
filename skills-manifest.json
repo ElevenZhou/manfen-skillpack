@@ -1,0 +1,35 @@
+{
+  "brand": "Manfen (满分)",
+  "project": "Manfen SkillPack",
+  "version": "0.1.0",
+  "budgetPolicy": {
+    "maxDomainSkillsPerPhase": 3,
+    "maxEngineAdaptersPerPhase": 1
+  },
+  "versionBaselines": {
+    "checkedAt": "2026-12-31",
+    "threejs": "r187",
+    "phaser": "4.2.x / AE 3.0",
+    "pixijs": "8.24",
+    "godot": "4.7 / 4.8",
+    "blender": "5.2 LTS"
+  },
+  "pillars": [
+    {
+      "id": "router_and_loop",
+      "skills": ["manfen-router", "manfen-game-loop", "manfen-8step-slice"]
+    },
+    {
+      "id": "web_adapters",
+      "skills": ["manfen-web-threejs", "manfen-web-phaser", "manfen-web-pixijs", "manfen-web-playtest"]
+    },
+    {
+      "id": "godot_adapters",
+      "skills": ["manfen-godot-gdscript", "manfen-godot-scenes", "manfen-godot-physics", "manfen-godot-headless-test"]
+    },
+    {
+      "id": "craft_and_assets",
+      "skills": ["manfen-game-feel", "manfen-ui-ux", "manfen-perf-budget", "manfen-blender-gltf"]
+    }
+  ]
+}

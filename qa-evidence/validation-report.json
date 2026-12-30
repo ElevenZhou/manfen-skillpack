@@ -1,0 +1,288 @@
+{
+  "brand": "Manfen (满分)",
+  "project": "Manfen SkillPack",
+  "version": "0.1.0",
+  "validatedAt": "2026-12-30T19:17:00.288Z",
+  "baselineDate": "2026-12-31",
+  "summary": {
+    "totalSkills": 15,
+    "skillsPassed": 15,
+    "orphanSkillDirs": [],
+    "maxLinesAllowed": 140,
+    "maxLinesObserved": 57,
+    "totalEvalCases": 23,
+    "evalCasesPassed": 23,
+    "totalFailures": 0,
+    "status": "PASS"
+  },
+  "skills": [
+    {
+      "skillId": "manfen-router",
+      "passed": true,
+      "lineCount": 57,
+      "approxTokens": 765,
+      "errors": []
+    },
+    {
+      "skillId": "manfen-game-loop",
+      "passed": true,
+      "lineCount": 52,
+      "approxTokens": 621,
+      "errors": []
+    },
+    {
+      "skillId": "manfen-8step-slice",
+      "passed": true,
+      "lineCount": 44,
+      "approxTokens": 630,
+      "errors": []
+    },
+    {
+      "skillId": "manfen-web-threejs",
+      "passed": true,
+      "lineCount": 42,
+      "approxTokens": 692,
+      "errors": []
+    },
+    {
+      "skillId": "manfen-web-phaser",
+      "passed": true,
+      "lineCount": 40,
+      "approxTokens": 647,
+      "errors": []
+    },
+    {
+      "skillId": "manfen-web-pixijs",
+      "passed": true,
+      "lineCount": 46,
+      "approxTokens": 641,
+      "errors": []
+    },
+    {
+      "skillId": "manfen-web-playtest",
+      "passed": true,
+      "lineCount": 45,
+      "approxTokens": 656,
+      "errors": []
+    },
+    {
+      "skillId": "manfen-godot-gdscript",
+      "passed": true,
+      "lineCount": 40,
+      "approxTokens": 634,
+      "errors": []
+    },
+    {
+      "skillId": "manfen-godot-scenes",
+      "passed": true,
+      "lineCount": 39,
+      "approxTokens": 653,
+      "errors": []
+    },
+    {
+      "skillId": "manfen-godot-physics",
+      "passed": true,
+      "lineCount": 39,
+      "approxTokens": 732,
+      "errors": []
+    },
+    {
+      "skillId": "manfen-godot-headless-test",
+      "passed": true,
+      "lineCount": 43,
+      "approxTokens": 633,
+      "errors": []
+    },
+    {
+      "skillId": "manfen-game-feel",
+      "passed": true,
+      "lineCount": 39,
+      "approxTokens": 694,
+      "errors": []
+    },
+    {
+      "skillId": "manfen-ui-ux",
+      "passed": true,
+      "lineCount": 39,
+      "approxTokens": 664,
+      "errors": []
+    },
+    {
+      "skillId": "manfen-perf-budget",
+      "passed": true,
+      "lineCount": 47,
+      "approxTokens": 700,
+      "errors": []
+    },
+    {
+      "skillId": "manfen-blender-gltf",
+      "passed": true,
+      "lineCount": 41,
+      "approxTokens": 728,
+      "errors": []
+    }
+  ],
+  "evals": [
+    {
+      "id": "route-normal-threejs",
+      "category": "normal",
+      "type": "routing",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "route-normal-phaser-ae",
+      "category": "normal",
+      "type": "routing",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "route-normal-pixijs",
+      "category": "normal",
+      "type": "routing",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "route-normal-godot",
+      "category": "normal",
+      "type": "routing",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "route-boundary-empty-workspace",
+      "category": "boundary",
+      "type": "routing",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "budget-boundary-max-valid",
+      "category": "boundary",
+      "type": "budget",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "budget-adversarial-domain-overflow",
+      "category": "adversarial",
+      "type": "budget",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "budget-adversarial-dual-engine",
+      "category": "adversarial",
+      "type": "budget",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "antihalluc-threejs-clock",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "antihalluc-threejs-dpr",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "antihalluc-pixijs-sync-init",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "antihalluc-phaser-v3-pipeline",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "antihalluc-playtest-swiftshader",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "antihalluc-godot-gdscript-move-and-slide",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "antihalluc-godot-deprecated-tilemap",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "antihalluc-godot-physics-deferred",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "antihalluc-godot-headless-script-error",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "antihalluc-game-feel-baseline",
+      "category": "normal",
+      "type": "anti_hallucination",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "antihalluc-ui-ux-passthrough",
+      "category": "normal",
+      "type": "anti_hallucination",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "antihalluc-perf-budget-triage",
+      "category": "normal",
+      "type": "anti_hallucination",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "antihalluc-blender-gltf-scale",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "antihalluc-game-loop-journal",
+      "category": "normal",
+      "type": "anti_hallucination",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "antihalluc-8step-slice-progress",
+      "category": "normal",
+      "type": "anti_hallucination",
+      "passed": true,
+      "errors": []
+    }
+  ]
+}

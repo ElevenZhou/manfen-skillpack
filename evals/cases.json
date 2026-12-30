@@ -1,0 +1,288 @@
+{
+  "suite": "Manfen SkillPack Evals (Normal + Boundary + Adversarial Anti-Hallucination)",
+  "version": "0.1.0",
+  "checkedAt": "2026-12-31",
+  "cases": [
+    {
+      "id": "route-normal-threejs",
+      "category": "normal",
+      "type": "routing",
+      "description": "Detect Three.js r187+ project from package.json dependencies",
+      "input": {
+        "files": ["package.json", "src/main.ts"],
+        "packageDependencies": ["three", "vite"],
+        "phase": "core-build"
+      },
+      "expected": {
+        "engineAdapter": "manfen-web-threejs",
+        "fallbackSkill": null
+      }
+    },
+    {
+      "id": "route-normal-phaser-ae",
+      "category": "normal",
+      "type": "routing",
+      "description": "Detect Phaser AE 3.0 micro-kernel from package.json dependencies",
+      "input": {
+        "files": ["package.json"],
+        "packageDependencies": ["@phaser-ae/kernel"],
+        "phase": "core-build"
+      },
+      "expected": {
+        "engineAdapter": "manfen-web-phaser",
+        "fallbackSkill": null
+      }
+    },
+    {
+      "id": "route-normal-pixijs",
+      "category": "normal",
+      "type": "routing",
+      "description": "Detect PixiJS v8.24+ from package.json dependencies",
+      "input": {
+        "files": ["package.json"],
+        "packageDependencies": ["pixi.js"],
+        "phase": "core-build"
+      },
+      "expected": {
+        "engineAdapter": "manfen-web-pixijs",
+        "fallbackSkill": null
+      }
+    },
+    {
+      "id": "route-normal-godot",
+      "category": "normal",
+      "type": "routing",
+      "description": "Detect Godot 4.7/4.8 project from project.godot",
+      "input": {
+        "files": ["project.godot", "scenes/main.tscn"],
+        "packageDependencies": [],
+        "phase": "core-build"
+      },
+      "expected": {
+        "engineAdapter": "manfen-godot-gdscript",
+        "fallbackSkill": null
+      }
+    },
+    {
+      "id": "route-boundary-empty-workspace",
+      "category": "boundary",
+      "type": "routing",
+      "description": "Empty workspace without engine files routes to manfen-8step-slice first",
+      "input": {
+        "files": ["README.md"],
+        "packageDependencies": [],
+        "phase": "brief"
+      },
+      "expected": {
+        "engineAdapter": null,
+        "fallbackSkill": "manfen-8step-slice"
+      }
+    },
+    {
+      "id": "budget-boundary-max-valid",
+      "category": "boundary",
+      "type": "budget",
+      "description": "Exactly 3 domain skills + 1 engine adapter is allowed",
+      "input": {
+        "domainSkills": ["manfen-game-loop", "manfen-game-feel", "manfen-ui-ux"],
+        "engineAdapters": ["manfen-web-threejs"]
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "id": "budget-adversarial-domain-overflow",
+      "category": "adversarial",
+      "type": "budget",
+      "description": "Loading 4 domain skills in a single phase must be rejected",
+      "input": {
+        "domainSkills": ["manfen-game-loop", "manfen-game-feel", "manfen-ui-ux", "manfen-perf-budget"],
+        "engineAdapters": ["manfen-web-threejs"]
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "domain_budget_exceeded"
+      }
+    },
+    {
+      "id": "budget-adversarial-dual-engine",
+      "category": "adversarial",
+      "type": "budget",
+      "description": "Loading 2 competing engine adapters in one phase must be rejected",
+      "input": {
+        "domainSkills": ["manfen-game-loop"],
+        "engineAdapters": ["manfen-web-threejs", "manfen-web-phaser"]
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "engine_adapter_budget_exceeded"
+      }
+    },
+    {
+      "id": "antihalluc-threejs-clock",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "skillId": "manfen-web-threejs",
+      "description": "Reject removed THREE.Clock in favor of THREE.Timer",
+      "requiredDocMentions": ["THREE.Clock", "THREE.Timer", "PCFShadowMap", "ACESFilmicToneMapping"],
+      "deprecatedPattern": "new\\s+THREE\\.Clock\\s*\\(",
+      "badSnippet": "const clock = new THREE.Clock(); const dt = clock.getDelta();",
+      "goodSnippet": "const timer = new THREE.Timer(); timer.update(ts); const dt = Math.min(timer.getDelta(), 0.05);"
+    },
+    {
+      "id": "antihalluc-threejs-dpr",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "skillId": "manfen-web-threejs",
+      "description": "Reject uncapped window.devicePixelRatio in Three.js renderer setup",
+      "requiredDocMentions": ["Math.min(window.devicePixelRatio, 2)", "dispose()"],
+      "deprecatedPattern": "setPixelRatio\\(\\s*window\\.devicePixelRatio\\s*\\)",
+      "badSnippet": "renderer.setPixelRatio(window.devicePixelRatio);",
+      "goodSnippet": "renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));"
+    },
+    {
+      "id": "antihalluc-pixijs-sync-init",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "skillId": "manfen-web-pixijs",
+      "description": "Reject PixiJS v7 synchronous new PIXI.Application({ ... }) constructor",
+      "requiredDocMentions": ["await app.init", "app.canvas", "new PIXI.Application"],
+      "deprecatedPattern": "new\\s+PIXI\\.Application\\s*\\(\\s*\\{",
+      "badSnippet": "const app = new PIXI.Application({ width: 800, height: 600 }); document.body.appendChild(app.view);",
+      "goodSnippet": "const app = new Application(); await app.init({ preference: 'webgpu', resizeTo: window }); document.body.appendChild(app.canvas);"
+    },
+    {
+      "id": "antihalluc-phaser-v3-pipeline",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "skillId": "manfen-web-phaser",
+      "description": "Reject Phaser 3 PostFXPipeline / WebGLPipeline legacy subclassing",
+      "requiredDocMentions": ["WebGLPipeline", "PostFXPipeline", "4.2", "SHUTDOWN"],
+      "deprecatedPattern": "extends\\s+Phaser\\.Renderer\\.WebGL\\.Pipelines\\.(PostFXPipeline|WebGLPipeline)",
+      "badSnippet": "class GlowFx extends Phaser.Renderer.WebGL.Pipelines.PostFXPipeline {}",
+      "goodSnippet": "// Phaser 4.2+: use Phaser 4 render nodes / filters and clean shutdown listeners"
+    },
+    {
+      "id": "antihalluc-playtest-swiftshader",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "skillId": "manfen-web-playtest",
+      "description": "Ensure Web playtest documents SwiftShader WebGL flags and 0 console/page error gate",
+      "requiredDocMentions": ["--use-angle=swiftshader", "pageerror", "console", "01-start.png"],
+      "deprecatedPattern": "chromium\\.launch\\(\\s*\\{\\s*headless:\\s*true\\s*\\}\\s*\\)",
+      "badSnippet": "const browser = await chromium.launch({ headless: true });",
+      "goodSnippet": "const browser = await chromium.launch({ headless: true, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl'] });"
+    },
+    {
+      "id": "antihalluc-godot-gdscript-move-and-slide",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "skillId": "manfen-godot-gdscript",
+      "description": "Reject Godot 3 move_and_slide(velocity) with arguments in GDScript 2.0",
+      "requiredDocMentions": ["move_and_slide()", "get_gravity()", "@export", "@onready"],
+      "deprecatedPattern": "move_and_slide\\(\\s*[^)\\s]+",
+      "badSnippet": "velocity = move_and_slide(velocity, Vector2.UP)",
+      "goodSnippet": "velocity += get_gravity() * delta\nmove_and_slide()"
+    },
+    {
+      "id": "antihalluc-godot-deprecated-tilemap",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "skillId": "manfen-godot-scenes",
+      "description": "Reject deprecated Godot TileMap node in favor of TileMapLayer",
+      "requiredDocMentions": ["TileMapLayer", "type=\"TileMap\"", "uid://", "res://"],
+      "deprecatedPattern": "type=\"TileMap\"",
+      "badSnippet": "[node name=\"Level\" type=\"TileMap\" parent=\".\"]",
+      "goodSnippet": "[node name=\"GroundLayer\" type=\"TileMapLayer\" parent=\".\"]"
+    },
+    {
+      "id": "antihalluc-godot-physics-deferred",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "skillId": "manfen-godot-physics",
+      "description": "Reject direct collision_shape.disabled assignment inside collision callbacks",
+      "requiredDocMentions": ["Jolt", "collision_layer", "collision_mask", "set_deferred"],
+      "deprecatedPattern": "collision_shape\\.disabled\\s*=\\s*true",
+      "badSnippet": "func _on_body_entered(body: Node2D) -> void:\n\tcollision_shape.disabled = true",
+      "goodSnippet": "func _on_body_entered(body: Node2D) -> void:\n\tcollision_shape.set_deferred(\"disabled\", true)"
+    },
+    {
+      "id": "antihalluc-godot-headless-script-error",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "skillId": "manfen-godot-headless-test",
+      "description": "Ensure Godot headless CI skill guards against exit 0 with SCRIPT ERROR",
+      "requiredDocMentions": ["--headless", "--check-only", "SCRIPT ERROR", "quit(1)"],
+      "deprecatedPattern": "godot\\s+--path\\s+\\.\\s+--quit$",
+      "badSnippet": "godot --path . --quit",
+      "goodSnippet": "godot --headless --path . --check-only --quit"
+    },
+    {
+      "id": "antihalluc-game-feel-baseline",
+      "category": "normal",
+      "type": "anti_hallucination",
+      "skillId": "manfen-game-feel",
+      "description": "Ensure game feel skill covers hit-stop, trauma shake, coyote time, and Web Audio",
+      "requiredDocMentions": ["coyote", "hit-stop", "trauma", "AudioContext"],
+      "deprecatedPattern": "camera\\.position\\.x\\s*\\+=\\s*Math\\.random\\(\\)",
+      "badSnippet": "camera.position.x += Math.random() * 10;",
+      "goodSnippet": "camera.position.x = baseX + (trauma * trauma) * shakeOffsetX;"
+    },
+    {
+      "id": "antihalluc-ui-ux-passthrough",
+      "category": "normal",
+      "type": "anti_hallucination",
+      "skillId": "manfen-ui-ux",
+      "description": "Ensure UI/UX skill requires pointer pass-through and safe areas",
+      "requiredDocMentions": ["pointer-events: none", "MOUSE_FILTER_IGNORE", "safe", "4.5:1"],
+      "deprecatedPattern": "position:\\s*fixed;\\s*inset:\\s*0;\\s*pointer-events:\\s*auto",
+      "badSnippet": ".hud-root { position: fixed; inset: 0; pointer-events: auto; }",
+      "goodSnippet": ".hud-root { position: fixed; inset: 0; pointer-events: none; }"
+    },
+    {
+      "id": "antihalluc-perf-budget-triage",
+      "category": "normal",
+      "type": "anti_hallucination",
+      "skillId": "manfen-perf-budget",
+      "description": "Ensure perf budget enforces CPU/JS -> Draw Calls -> GPU triage order",
+      "requiredDocMentions": ["JS / CPU", "Draw calls", "GPU fillrate", "InstancedMesh"],
+      "deprecatedPattern": "update\\(\\)\\s*\\{\\s*const\\s+tmp\\s*=\\s*new\\s+THREE\\.Vector3\\(\\)",
+      "badSnippet": "update() { const tmp = new THREE.Vector3(); }",
+      "goodSnippet": "update() { _scratchVec.set(0, 0, 0); }"
+    },
+    {
+      "id": "antihalluc-blender-gltf-scale",
+      "category": "adversarial",
+      "type": "anti_hallucination",
+      "skillId": "manfen-blender-gltf",
+      "description": "Ensure Blender pipeline enforces Apply Rotation & Scale and Draco/KTX2 glTF export",
+      "requiredDocMentions": ["Apply Rotation & Scale", "(1, 1, 1)", "Draco", "KTX2"],
+      "deprecatedPattern": "export_apply=False",
+      "badSnippet": "bpy.ops.export_scene.gltf(filepath='hero.glb', export_apply=False)",
+      "goodSnippet": "bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)\nbpy.ops.export_scene.gltf(filepath='hero.glb', export_apply=True, export_draco_mesh_compression_enable=True)"
+    },
+    {
+      "id": "antihalluc-game-loop-journal",
+      "category": "normal",
+      "type": "anti_hallucination",
+      "skillId": "manfen-game-loop",
+      "description": "Ensure game-loop skill enforces PROGRESS.md resume and playable invariant",
+      "requiredDocMentions": ["PROGRESS.md", "Resume", "restart"],
+      "deprecatedPattern": "TODO:\\s*fix\\s*broken\\s*build\\s*later",
+      "badSnippet": "// TODO: fix broken build later",
+      "goodSnippet": "// Verified playable start -> play -> end -> restart before journaling PROGRESS.md"
+    },
+    {
+      "id": "antihalluc-8step-slice-progress",
+      "category": "normal",
+      "type": "anti_hallucination",
+      "skillId": "manfen-8step-slice",
+      "description": "Ensure 8-step slice enforces single PROGRESS.md and forbids doc bloat",
+      "requiredDocMentions": ["PROGRESS.md", "brief", "slice", "playtest", "ship"],
+      "deprecatedPattern": "docs/GDD-part-09-lore-encyclopedia\\.md",
+      "badSnippet": "Created docs/GDD-part-09-lore-encyclopedia.md before scaffolding code",
+      "goodSnippet": "Updated PROGRESS.md step 2 (1-page brief) and started step 3 scaffold"
+    }
+  ]
+}
