@@ -1,5 +1,10 @@
 # Manfen SkillPack（满分游戏技能库）
 
+[![CI](https://github.com/ElevenZhou/manfen-skillpack/actions/workflows/ci.yml/badge.svg)](https://github.com/ElevenZhou/manfen-skillpack/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/badge/Release-v0.1.0-brightgreen.svg)](https://github.com/ElevenZhou/manfen-skillpack/releases/tag/v0.1.0)
+[![Skills & Evals](https://img.shields.io/badge/Catalog-15%20Skills%20%2F%2023%20Evals-orange.svg)](skills-manifest.json)
+
 > **品牌**：满分（Manfen） · **方向**：技能包（跨宿主、带预算控制与 CI 对抗测试的游戏开发 Agent 技能库）
 
 ## 明星队基因融合（优中选优）
@@ -63,3 +68,16 @@ node .\scripts\validate-skills.mjs
 ```text
 For any game-development task, load `manfen-router` first and load at most 3 domain skills + 1 engine adapter per phase.
 ```
+
+## Manfen (满分) Open-Source Suite
+
+| Project | Role | Repository |
+| --- | --- | --- |
+| **Manfen WebForge** | Web 游戏脚手架与 Playwright 视觉验收工具箱（Three.js / Phaser / PixiJS） | [ElevenZhou/manfen-webforge](https://github.com/ElevenZhou/manfen-webforge) |
+| **Manfen Godot Bridge** | Godot 4 MCP 桥接与无头校验/真机采证工具 | [ElevenZhou/manfen-godot-bridge](https://github.com/ElevenZhou/manfen-godot-bridge) |
+| **Manfen GameStudio** | 多阶段 AI 游戏研发工作台与编排流水线 | [ElevenZhou/manfen-gamestudio](https://github.com/ElevenZhou/manfen-gamestudio) |
+| **Manfen SkillPack** | 跨宿主、带预算控制与 CI 对抗评测的游戏开发 Agent 技能库（本仓库） | [ElevenZhou/manfen-skillpack](https://github.com/ElevenZhou/manfen-skillpack) |
+
+## Community & Governance
+
+- [Contributing Guide](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security Policy](SECURITY.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
